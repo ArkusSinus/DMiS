@@ -227,4 +227,54 @@ public class VehicleDAO {
 
         return vehicle;
     }
+
+    public void lockVehicle(Connection connection, Long id) throws SQLException {
+
+        String sql = "SELECT id FROM vehicles WHERE id = ? FOR UPDATE";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, id);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                resultSet.next();
+            }
+        }
+    }
+
+    public boolean hasActiveReservations(Connection connection, Long vehicleId) throws SQLException {
+
+        String sql = """
+            SELECT 1 FROM reservations
+            WHERE vehicle_id = ? AND status = 'ACTIVE'
+            LIMIT 1
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, vehicleId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next();
+            }
+        }
+    }
+
+    public boolean existsByRegistrationNumberExcludingId(Connection connection, String registrationNumber, Long id) throws SQLException {
+
+        String sql = """
+            SELECT 1 FROM vehicles
+            WHERE registration_number = ? AND id <> ?
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, registrationNumber);
+            statement.setLong(2, id);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next();
+            }
+        }
+    }
 }

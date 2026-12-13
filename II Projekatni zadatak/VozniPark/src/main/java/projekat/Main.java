@@ -1,22 +1,29 @@
 package projekat;
 
-import projekat.config.DatabaseConnection;
-
-import java.sql.Connection;
-import java.sql.SQLException;
+import projekat.service.VehicleService;
+import projekat.exception.NotFoundException;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        try (Connection connection = DatabaseConnection.getConnection()) {
+        VehicleService vehicleService = new VehicleService();
 
-            System.out.println("Uspesno povezivanje sa bazom!");
-            System.out.println("Naziv baze: " + connection.getCatalog());
+        System.out.println("=== SVA VOZILA ===");
 
-        } catch (SQLException e) {
-            System.out.println("Greska pri povezivanju sa bazom!");
-            e.printStackTrace();
+        vehicleService.findAll(null, null, 0, 10)
+                .forEach(System.out::println);
+
+        System.out.println("\n=== VOZILO SA ID 1 ===");
+
+        System.out.println(vehicleService.findById(1L));
+
+        System.out.println("\n=== TEST NEPOSTOJECEG VOZILA ===");
+
+        try {
+            vehicleService.findById(99999L);
+        } catch (NotFoundException e) {
+            System.out.println(e.getMessage());
         }
     }
 }
