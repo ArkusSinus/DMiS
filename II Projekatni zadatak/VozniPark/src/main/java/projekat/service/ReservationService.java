@@ -20,11 +20,17 @@ import java.time.DayOfWeek;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
+import projekat.dao.VehicleServiceRecordDAO;
+import projekat.dto.ReturnVehicleRequest;
+import java.sql.Connection;
+import java.sql.SQLException;
+
 public class ReservationService {
 
     private final ReservationDAO reservationDAO = new ReservationDAO();
     private final VehicleDAO vehicleDAO = new VehicleDAO();
     private final UserDAO userDAO = new UserDAO();
+    private final VehicleServiceRecordDAO serviceDAO = new VehicleServiceRecordDAO();
 
     public List<ReservationResponse> findAll(Long userId, Long vehicleId, ReservationStatus status, int page, int size) {
 
@@ -196,5 +202,126 @@ public class ReservationService {
                 }
             }
         }
+    }
+
+    private Reservation lockReservation(Connection connection, Long id) throws SQLException {
+
+        if (id == null || id <= 0) {
+            throw new BadRequestException("Neispravan ID rezervacije.");
+        }
+
+        Reservation reservation = reservationDAO.findById(connection, id)
+                .orElseThrow(() -> new NotFoundException(
+                        "Rezervacija nije pronadjena."
+                ));
+
+        userDAO.lockUser(connection, reservation.getUserId());
+
+        vehicleDAO.lockVehicle(connection, reservation.getVehicleId());
+
+        return reservationDAO.findByIdForUpdate(connection, id)
+                .orElseThrow(() -> new NotFoundException(
+                        "Rezervacija nije pronadjena."
+                ));
+    }
+
+    public ReservationResponse cancel(Long id) {
+
+        return TransactionManager.execute(connection -> {
+
+            Reservation reservation = lockReservation(connection, id);
+
+            if (reservation.getStatus() != ReservationStatus.ACTIVE) {
+                throw new ConflictException(
+                        "Samo aktivna rezervacija moze biti otkazana."
+                );
+            }
+
+            reservation.setStatus(ReservationStatus.CANCELLED);
+
+            reservationDAO.update(connection, reservation);
+
+            return ReservationMapper.toResponse(reservation);
+        });
+    }
+
+    public ReservationResponse returnVehicle(Long id, ReturnVehicleRequest request) {
+
+        if (request == null || request.getReturnedKm() == null
+                || request.getReturnedKm() < 0) {
+
+            throw new BadRequestException("Neispravna kilometraza.");
+        }
+
+        return TransactionManager.execute(connection -> {
+
+            Reservation reservation = lockReservation(connection, id);
+
+            if (reservation.getStatus() != ReservationStatus.ACTIVE) {
+                throw new ConflictException(
+                        "Rezervacija nije aktivna."
+                );
+            }
+
+            if (LocalDate.now().isBefore(reservation.getStartDate())) {
+                throw new ConflictException(
+                        "Termin rezervacije jos nije poceo."
+                );
+            }
+
+            Vehicle vehicle = vehicleDAO.findById(
+                    connection, reservation.getVehicleId()
+            ).orElseThrow(() -> new NotFoundException(
+                    "Vozilo nije pronadjeno."
+            ));
+
+            if (vehicle.getStatus() == VehicleStatus.IN_SERVICE
+                    || vehicle.getStatus() == VehicleStatus.RETIRED) {
+                throw new ConflictException(
+                        "Vozilo trenutno nije moguce vratiti."
+                );
+            }
+
+            if (request.getReturnedKm() < vehicle.getKilometers()) {
+                throw new BadRequestException(
+                        "Nova kilometraza ne moze biti manja od trenutne."
+                );
+            }
+
+            vehicle.setKilometers(request.getReturnedKm());
+
+            int kilometersSinceService =
+                    vehicle.getKilometers() - vehicle.getLastServiceKm();
+
+            boolean needsService =
+                    kilometersSinceService > BusinessRules.SERVICE_THRESHOLD_KM;
+
+            vehicle.setStatus(
+                    needsService
+                            ? VehicleStatus.IN_SERVICE
+                            : VehicleStatus.AVAILABLE
+            );
+
+            reservation.setReturnedKm(request.getReturnedKm());
+            reservation.setStatus(ReservationStatus.COMPLETED);
+
+            reservationDAO.update(connection, reservation);
+
+            if (!vehicleDAO.update(connection, vehicle)) {
+                throw new ConflictException(
+                        "Vozilo je u medjuvremenu izmenjeno."
+                );
+            }
+
+            if (needsService) {
+                serviceDAO.createPendingService(
+                        connection,
+                        vehicle.getId(),
+                        vehicle.getKilometers()
+                );
+            }
+
+            return ReservationMapper.toResponse(reservation);
+        });
     }
 }

@@ -18,6 +18,8 @@ import projekat.service.ReservationService;
 import java.util.List;
 import java.util.Locale;
 
+import projekat.dto.ReturnVehicleRequest;
+
 @Path("/reservations")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
@@ -65,6 +67,22 @@ public class ReservationResource {
                         .path(response.id().toString())
                         .build()
         ).entity(response).build();
+    }
+
+    @POST
+    @Path("/{id}/cancel")
+    @Operation(summary = "Otkazivanje rezervacije vozila")
+    public ReservationResponse cancel(@PathParam("id") String id) {
+
+        return reservationService.cancel(parseId(id));
+    }
+
+    @POST
+    @Path("/{id}/return")
+    @Operation(summary = "Vracanje vozila sa upisom kilometraze")
+    public ReservationResponse returnVehicle(@PathParam("id") String id, ReturnVehicleRequest request) {
+
+        return reservationService.returnVehicle(parseId(id), request);
     }
 
     private Long parseOptionalId(String value) {

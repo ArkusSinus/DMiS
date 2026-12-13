@@ -178,4 +178,42 @@ public class ReservationDAO {
 
         return reservation;
     }
+
+
+    public Optional<Reservation> findByIdForUpdate(Connection connection, Long id) throws SQLException {
+
+        String sql = "SELECT * FROM reservations WHERE id = ? FOR UPDATE";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, id);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+                    return Optional.of(mapReservation(resultSet));
+                }
+            }
+        }
+
+        return Optional.empty();
+    }
+
+    public boolean update(Connection connection, Reservation reservation) throws SQLException {
+
+        String sql = """
+            UPDATE reservations
+            SET status = ?, returned_km = ?
+            WHERE id = ?
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, reservation.getStatus().name());
+            statement.setObject(2, reservation.getReturnedKm());
+            statement.setLong(3, reservation.getId());
+
+            return statement.executeUpdate() > 0;
+        }
+    }
 }
