@@ -7,6 +7,7 @@ import projekat.rest.VehicleResource;
 import projekat.rest.ReservationResource;
 import projekat.rest.OpenApiResource;
 import projekat.exception.GlobalExceptionMapper;
+import projekat.rest.VehicleServiceResource;
 
 public class RestConfig extends ResourceConfig {
 
@@ -19,5 +20,7 @@ public class RestConfig extends ResourceConfig {
         register(GlobalExceptionMapper.class);
         register(JacksonFeature.class);
         register(JacksonConfig.class);
+
+        register(VehicleServiceResource.class);
     }
 }

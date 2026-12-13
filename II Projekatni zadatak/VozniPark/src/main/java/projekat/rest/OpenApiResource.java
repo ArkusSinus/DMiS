@@ -35,7 +35,8 @@ public class OpenApiResource {
         OpenAPI result = reader.read(
                 Set.of(
                         VehicleResource.class,
-                        ReservationResource.class
+                        ReservationResource.class,
+                        VehicleServiceResource.class
                 )
         );
 
