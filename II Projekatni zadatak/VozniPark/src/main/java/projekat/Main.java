@@ -1,29 +1,42 @@
 package projekat;
 
-import projekat.service.VehicleService;
-import projekat.exception.NotFoundException;
+import org.glassfish.grizzly.http.server.HttpServer;
+import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
+
+import projekat.config.RestConfig;
+import projekat.config.SwaggerHttpHandler;
+
+import java.net.URI;
+import java.util.concurrent.CountDownLatch;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static final String BASE_URL = "http://localhost:8080/api/";
 
-        VehicleService vehicleService = new VehicleService();
+    public static void main(String[] args) throws Exception {
 
-        System.out.println("=== SVA VOZILA ===");
+        HttpServer server = GrizzlyHttpServerFactory.createHttpServer(
+                URI.create(BASE_URL),
+                new RestConfig(),
+                false
+        );
 
-        vehicleService.findAll(null, null, 0, 10)
-                .forEach(System.out::println);
+        server.getServerConfiguration().addHttpHandler(
+                new SwaggerHttpHandler(),
+                "/swagger",
+                "/swagger/*"
+        );
 
-        System.out.println("\n=== VOZILO SA ID 1 ===");
+        server.start();
 
-        System.out.println(vehicleService.findById(1L));
+        Runtime.getRuntime().addShutdownHook(
+                new Thread(server::shutdownNow)
+        );
 
-        System.out.println("\n=== TEST NEPOSTOJECEG VOZILA ===");
+        System.out.println("REST server je pokrenut.");
+        System.out.println("API: " + BASE_URL);
+        System.out.println("Swagger: http://localhost:8080/swagger/");
 
-        try {
-            vehicleService.findById(99999L);
-        } catch (NotFoundException e) {
-            System.out.println(e.getMessage());
-        }
+        new CountDownLatch(1).await();
     }
 }

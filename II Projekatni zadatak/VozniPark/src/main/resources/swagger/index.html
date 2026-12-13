@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vozni park 357 - Swagger UI</title>
+
+    <link rel="stylesheet"
+          href="./swagger-ui.css">
+</head>
+
+<body>
+
+<div id="swagger-ui"></div>
+
+<script src="./swagger-ui-bundle.js"></script>
+
+<script>
+    window.onload = function () {
+
+        SwaggerUIBundle({
+            url: "/api/openapi.json",
+            dom_id: "#swagger-ui",
+            deepLinking: true,
+            validatorUrl: null
+        });
+
+    };
+</script>
+
+</body>
+
+</html>
