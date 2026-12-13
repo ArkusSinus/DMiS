@@ -33,7 +33,10 @@ public class OpenApiResource {
         Reader reader = new Reader(openAPI);
 
         OpenAPI result = reader.read(
-                Set.of(VehicleResource.class)
+                Set.of(
+                        VehicleResource.class,
+                        ReservationResource.class
+                )
         );
 
         return Json.mapper()
