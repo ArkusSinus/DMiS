@@ -29,7 +29,7 @@ public class VehicleService {
             throw new BadRequestException("Neispravni parametri paginacije.");
         }
 
-        return executeTransaction(connection ->
+        return TransactionManager.execute(connection ->
                 vehicleDAO.findAll(connection, status, category, page, size)
                         .stream()
                         .map(VehicleMapper::toResponse)
@@ -39,7 +39,7 @@ public class VehicleService {
 
     public VehicleResponse findById(Long id) {
 
-        return executeTransaction(connection ->
+        return TransactionManager.execute(connection ->
                 VehicleMapper.toResponse(getVehicle(connection, id))
         );
     }
@@ -48,7 +48,7 @@ public class VehicleService {
 
         validateRequest(request);
 
-        return executeTransaction(connection -> {
+        return TransactionManager.execute(connection -> {
 
             vehicleDAO.lockFleet(connection);
 
@@ -85,7 +85,7 @@ public class VehicleService {
 
         validateRequest(request);
 
-        return executeTransaction(connection -> {
+        return TransactionManager.execute(connection -> {
 
             vehicleDAO.lockVehicle(connection, id);
 
@@ -139,7 +139,7 @@ public class VehicleService {
 
     public void delete(Long id) {
 
-        executeTransaction(connection -> {
+        TransactionManager.execute(connection -> {
 
             vehicleDAO.lockFleet(connection);
             vehicleDAO.lockVehicle(connection, id);
@@ -216,46 +216,6 @@ public class VehicleService {
 
         if (value == null || value.isBlank() || value.trim().length() > maxLength) {
             throw new BadRequestException("Neispravno polje: " + fieldName);
-        }
-    }
-
-    private <T> T executeTransaction(TransactionOperation<T> operation) {
-
-        try (Connection connection = DatabaseConnection.getConnection()) {
-
-            connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
-            connection.setAutoCommit(false);
-
-            try {
-
-                T result = operation.execute(connection);
-
-                connection.commit();
-
-                return result;
-
-            } catch (SQLException | RuntimeException e) {
-
-                try {
-                    connection.rollback();
-                } catch (SQLException rollbackException) {
-                    e.addSuppressed(rollbackException);
-                }
-
-                throw e;
-            }
-
-        } catch (SQLException e) {
-
-            if (e.getErrorCode() == 1062) {
-                throw new ConflictException("Podatak sa istom jedinstvenom vrednoscu vec postoji.");
-            }
-
-            if (e.getErrorCode() == 1451) {
-                throw new ConflictException("Vozilo ima povezane rezervacije ili servise.");
-            }
-
-            throw new RuntimeException("Greska prilikom rada sa bazom.", e);
         }
     }
 
