@@ -5,6 +5,7 @@ import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 
 import projekat.config.RestConfig;
 import projekat.config.SwaggerHttpHandler;
+import projekat.config.ReservationConfig;
 
 import java.net.URI;
 import java.util.concurrent.CountDownLatch;
@@ -36,6 +37,7 @@ public class Main {
         System.out.println("REST server je pokrenut.");
         System.out.println("API: " + BASE_URL);
         System.out.println("Swagger: http://localhost:8080/swagger/");
+        System.out.println("Rezim zakljucavanja: " + ReservationConfig.LOCKING_MODE);
 
         new CountDownLatch(1).await();
     }

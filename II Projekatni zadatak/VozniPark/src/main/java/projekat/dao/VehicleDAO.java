@@ -277,4 +277,21 @@ public class VehicleDAO {
             }
         }
     }
+
+    public boolean incrementVersion(Connection connection, Long id, long version) throws SQLException {
+
+        String sql = """
+            UPDATE vehicles
+            SET version = version + 1
+            WHERE id = ? AND version = ?
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, id);
+            statement.setLong(2, version);
+
+            return statement.executeUpdate() == 1;
+        }
+    }
 }

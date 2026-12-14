@@ -34,4 +34,40 @@ public class UserDAO {
             }
         }
     }
+
+    public long findVersion(Connection connection, Long id) throws SQLException {
+
+        String sql = "SELECT version FROM users WHERE id = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, id);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+                    return resultSet.getLong("version");
+                }
+
+                return -1L;
+            }
+        }
+    }
+
+    public boolean incrementVersion(Connection connection, Long id, long version) throws SQLException {
+
+        String sql = """
+            UPDATE users
+            SET version = version + 1
+            WHERE id = ? AND version = ?
+            """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, id);
+            statement.setLong(2, version);
+
+            return statement.executeUpdate() == 1;
+        }
+    }
 }

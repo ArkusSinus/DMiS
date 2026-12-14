@@ -25,6 +25,9 @@ import projekat.dto.ReturnVehicleRequest;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+import projekat.config.ReservationConfig;
+import projekat.model.enums.LockingMode;
+
 public class ReservationService {
 
     private final ReservationDAO reservationDAO = new ReservationDAO();
@@ -82,22 +85,35 @@ public class ReservationService {
 
         return TransactionManager.execute(connection -> {
 
-            // Zakljucavanje korisnika
-            if (!userDAO.lockUser(connection, request.getUserId())) {
-                throw new NotFoundException("Korisnik nije pronadjen.");
+            LockingMode mode = ReservationConfig.LOCKING_MODE;
+
+            long userVersion = -1L;
+
+            if (mode == LockingMode.PESSIMISTIC) {
+
+                if (!userDAO.lockUser(connection, request.getUserId())) {
+                    throw new NotFoundException("Korisnik nije pronadjen.");
+                }
+
+                vehicleDAO.lockVehicle(connection, request.getVehicleId());
+
+            } else {
+
+                userVersion = userDAO.findVersion(
+                        connection, request.getUserId()
+                );
+
+                if (userVersion == -1L) {
+                    throw new NotFoundException("Korisnik nije pronadjen.");
+                }
             }
 
-            // Zakljucavanje vozila
-            vehicleDAO.lockVehicle(connection, request.getVehicleId());
-
             Vehicle vehicle = vehicleDAO.findById(
-                    connection,
-                    request.getVehicleId()
+                    connection, request.getVehicleId()
             ).orElseThrow(() -> new NotFoundException(
                     "Vozilo nije pronadjeno."
             ));
 
-            // Provera statusa vozila
             if (vehicle.getStatus() == VehicleStatus.IN_SERVICE
                     || vehicle.getStatus() == VehicleStatus.RETIRED) {
 
@@ -106,10 +122,8 @@ public class ReservationService {
                 );
             }
 
-            // Provera broja aktivnih rezervacija
             int activeReservations = reservationDAO.countActiveByUser(
-                    connection,
-                    request.getUserId()
+                    connection, request.getUserId()
             );
 
             if (activeReservations >= BusinessRules.MAX_ACTIVE_RESERVATIONS) {
@@ -119,7 +133,6 @@ public class ReservationService {
                 );
             }
 
-            // Provera preklapanja termina
             boolean overlapping = reservationDAO.hasOverlappingReservation(
                     connection,
                     request.getVehicleId(),
@@ -131,6 +144,45 @@ public class ReservationService {
                 throw new ConflictException(
                         "Vozilo je vec rezervisano u trazenom terminu."
                 );
+            }
+
+            // Optimisticka zastita
+            if (mode == LockingMode.OPTIMISTIC) {
+
+                if (!userDAO.incrementVersion(
+                        connection,
+                        request.getUserId(),
+                        userVersion)) {
+
+                    throw new ConflictException(
+                            "Korisnik je u medjuvremenu izmenjen."
+                    );
+                }
+
+                if (!vehicleDAO.incrementVersion(
+                        connection,
+                        vehicle.getId(),
+                        vehicle.getVersion())) {
+
+                    throw new ConflictException(
+                            "Vozilo je u medjuvremenu rezervisano ili izmenjeno."
+                    );
+                }
+            }
+
+            // Samo u pesimistickom rezimu takodje evidentiramo
+            // promenu verzije zbog konzistentnosti podataka.
+            if (mode == LockingMode.PESSIMISTIC) {
+
+                if (!vehicleDAO.incrementVersion(
+                        connection,
+                        vehicle.getId(),
+                        vehicle.getVersion())) {
+
+                    throw new ConflictException(
+                            "Vozilo je u medjuvremenu izmenjeno."
+                    );
+                }
             }
 
             Reservation reservation = new Reservation();
