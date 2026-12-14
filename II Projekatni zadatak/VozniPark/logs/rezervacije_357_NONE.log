@@ -1,0 +1,63 @@
+=== TEST KONKURENTNOSTI 357 ===
+Rezim: NONE
+Vozilo ID: 1
+Termin: 2027-01-13 - 2027-01-16
+Broj zahteva: 50
+201 | userId=4 | {"id":12,"userId":4,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=5 | {"id":30,"userId":5,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=6 | {"id":28,"userId":6,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=7 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=8 | {"id":5,"userId":8,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=9 | {"id":9,"userId":9,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=10 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+409 | userId=11 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=12 | {"id":11,"userId":12,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=13 | {"id":22,"userId":13,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=14 | {"id":16,"userId":14,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=15 | {"id":15,"userId":15,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=16 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=17 | {"id":6,"userId":17,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=18 | {"id":13,"userId":18,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=19 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=20 | {"id":35,"userId":20,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=21 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=22 | {"id":8,"userId":22,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=23 | {"id":18,"userId":23,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=24 | {"id":17,"userId":24,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=25 | {"id":32,"userId":25,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=26 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+409 | userId=27 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+409 | userId=28 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=29 | {"id":4,"userId":29,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=30 | {"id":33,"userId":30,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=31 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=32 | {"id":23,"userId":32,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=33 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=34 | {"id":27,"userId":34,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=35 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+409 | userId=36 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=37 | {"id":26,"userId":37,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=38 | {"id":14,"userId":38,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=39 | {"id":31,"userId":39,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=40 | {"id":21,"userId":40,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=41 | {"id":24,"userId":41,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=42 | {"id":34,"userId":42,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=43 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+409 | userId=44 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=45 | {"id":7,"userId":45,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=46 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=47 | {"id":29,"userId":47,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=48 | {"id":20,"userId":48,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=49 | {"id":10,"userId":49,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+201 | userId=50 | {"id":25,"userId":50,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=51 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+409 | userId=52 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu."}
+201 | userId=53 | {"id":19,"userId":53,"vehicleId":1,"startDate":"2027-01-13","endDate":"2027-01-16","status":"ACTIVE","returnedKm":null,"durationDays":3}
+
+=== REZULTATI TESTA ===
+Uspesni zahtevi: 32
+Odbijeni zahtevi: 18
+Ostale greske: 0
+Rezervacije u bazi: 32
+Trajanje testa: 1052 ms
+Dvostruka rezervacija: DA
