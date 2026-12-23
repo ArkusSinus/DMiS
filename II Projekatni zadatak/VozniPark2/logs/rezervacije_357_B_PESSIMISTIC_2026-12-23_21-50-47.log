@@ -1,0 +1,71 @@
+=== TEST KONKURENTNOSTI 357 - DEO B ===
+Tehnologija: Spring Boot + JPA
+Datum testa: 2026-12-23T21:50:47.536693400
+Rezim: PESSIMISTIC
+Izolacija: READ_COMMITTED
+Vozilo ID: 1
+Registracija: KG-357-AA
+Termin: 2027-01-22 - 2027-01-25
+Broj zahteva: 50
+Rezervacije pre testa: 0
+
+=== POJEDINACNI ZAHTEVI ===
+409 | userId=4 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=5 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=6 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=7 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=8 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=9 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=10 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=11 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=12 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=13 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=14 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=15 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=16 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=17 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+201 | userId=18 | {"id":38,"userId":18,"vehicleId":1,"startDate":"2027-01-22","endDate":"2027-01-25","status":"ACTIVE","returnedKm":null,"durationDays":3}
+409 | userId=19 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=20 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=21 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=22 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=23 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=24 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=25 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=26 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=27 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=28 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=29 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=30 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=31 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=32 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=33 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=34 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=35 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=36 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=37 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=38 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=39 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=40 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=41 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=42 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=43 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=44 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=45 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=46 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=47 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=48 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=49 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=50 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=51 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=52 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+409 | userId=53 | {"type":"about:blank","title":"Conflict","status":409,"detail":"Vozilo je vec rezervisano u trazenom terminu.","instance":"/api/reservations"}
+
+=== REZULTATI TESTA ===
+Uspesni zahtevi: 1
+Odbijeni zahtevi: 49
+Ostale greske: 0
+Rezervacije u bazi: 1
+Trajanje testa: 2410 ms
+Dvostruka rezervacija: NE
+Rezultat testa: USPESAN
